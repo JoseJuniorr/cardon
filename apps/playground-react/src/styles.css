@@ -1,0 +1,118 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cardon-font-family);
+  color: var(--cardon-text);
+  background:
+    radial-gradient(ellipse 60% 40% at 10% -10%, rgb(15 118 110 / 0.12), transparent 55%),
+    #f4f7fb;
+}
+
+.pg-hero,
+.pg-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.pg-hero {
+  padding-top: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.pg-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cardon-focus-color);
+  font-weight: 700;
+}
+
+.pg-hero h1 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.pg-lead,
+.pg-muted {
+  color: var(--cardon-text-muted);
+}
+
+.pg-toast {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cardon-focus-color) 14%, white);
+  color: var(--cardon-focus-color);
+  font-size: 0.875rem;
+}
+
+.pg-main {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.pg-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.pg-overlay-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+.pg-badge,
+.pg-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pg-fav {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.cardon-card__actions button {
+  appearance: none;
+  border: 1px solid var(--cardon-outline);
+  background: var(--cardon-surface);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+img {
+  max-width: 100%;
+}

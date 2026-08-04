@@ -1,6 +1,6 @@
 # Cardon
 
-Framework-agnostic **card layout engine**. Configure any card with a fluent builder; render headlessly in Angular (React later).
+Framework-agnostic **card layout engine**. Configure any card with a fluent builder; render headlessly in Angular or React.
 
 ## Philosophy
 
@@ -14,25 +14,21 @@ Framework-agnostic **card layout engine**. Configure any card with a fluent buil
 | Package | Role |
 | --- | --- |
 | `@cardon/core` | Types, builder, breakpoints, resolve, plugins API |
-| `@cardon/angular` | Headless `<cardon-card>` + `provideCardon` + viewport bridge |
+| `@cardon/angular` | Headless `<cardon-card>` + `provideCardon` |
+| `@cardon/react` | Headless `CardonCard` + `CardonProvider` |
 | `@cardon/theme-default` | `--cardon-*` CSS tokens + default card chrome |
 | `@cardon/plugin-travel` | Travel preset + DTO |
 | `@cardon/plugin-experience` | Experience preset + BadgeFactory |
-| `@cardon/playground` | Angular living showcase (`apps/playground-angular`) |
+| `@cardon/docs` | Starlight documentation |
+| `@cardon/playground` | Angular showcase |
+| `@cardon/playground-react` | React showcase |
 
 ## Quick start
 
 ```bash
 pnpm install
 pnpm --filter @cardon/core build
-pnpm --filter @cardon/playground start
-```
-
-```ts
-import { provideCardon, CardonCard } from '@cardon/angular';
-import { CardBuilderFactory } from '@cardon/core';
-```
-
-```css
-@import '@cardon/theme-default';
+pnpm --filter @cardon/playground start          # http://127.0.0.1:4200
+pnpm --filter @cardon/playground-react start    # http://127.0.0.1:5173
+pnpm --filter @cardon/docs dev                  # http://127.0.0.1:4321
 ```

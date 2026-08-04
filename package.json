@@ -10,11 +10,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "turbo run build --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/theme-default --filter=@cardon/playground --filter=@cardon/docs",
+    "build": "turbo run build --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react --filter=@cardon/theme-default --filter=@cardon/playground --filter=@cardon/playground-react --filter=@cardon/docs",
     "dev": "turbo run dev --filter=@cardon/playground",
+    "dev:react": "turbo run dev --filter=@cardon/playground-react",
     "docs": "turbo run dev --filter=@cardon/docs",
-    "test": "turbo run test --filter=@cardon/core",
-    "typecheck": "turbo run typecheck --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular",
+    "test": "turbo run test --filter=@cardon/core --filter=@cardon/react",
+    "typecheck": "turbo run typecheck --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react",
     "clean": "turbo run clean && rimraf node_modules"
   },
   "devDependencies": {

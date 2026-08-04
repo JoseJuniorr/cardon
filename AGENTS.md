@@ -25,21 +25,19 @@ Act as cofounder / Principal Engineer / Library Maintainer for **Cardon**:
 | Sibling inspiration | `/home/josejunior/Área de trabalho/archon` |
 | Extraction source | `/home/josejunior/Área de trabalho/template-angular-20-vite-vitest` |
 
-## Current stage (~65%)
+## Current stage (~80%)
 
 **Done / on disk**
 
-- `@cardon/core` — real package (builder, presets, cascade, plugins, Vitest)
-- `@cardon/theme-default` — `--cardon-*` + chrome
-- `@cardon/angular` — `<cardon-card>` + `provideCardon` + viewport
+- `@cardon/core`, `@cardon/theme-default`, `@cardon/angular`
 - `@cardon/plugin-travel` / `@cardon/plugin-experience`
-- `apps/playground-angular` (`@cardon/playground`)
-- `@cardon/docs` — Starlight (getting started, guides, migration)
+- `@cardon/docs` — Starlight guides (including React)
+- `@cardon/react` + `apps/playground-react`
+- Angular + React playgrounds
 
 **Not done**
 
-- `@cardon/react` + playground-react
-- Examples, CI, changesets, publish
+- Examples, CI, changesets, publish polish
 
 Commit / push only when asked.
 

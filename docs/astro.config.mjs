@@ -29,6 +29,7 @@ export default defineConfig({
           items: [
             { label: 'Core API', slug: 'guides/core' },
             { label: 'Angular', slug: 'guides/angular' },
+            { label: 'React', slug: 'guides/react' },
             { label: 'Theming', slug: 'guides/theming' },
             { label: 'Plugins', slug: 'guides/plugins' },
             { label: 'Cascade & breakpoints', slug: 'guides/cascade' },

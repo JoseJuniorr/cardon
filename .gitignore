@@ -2,6 +2,7 @@ node_modules
 dist
 .turbo
 .angular
+.astro
 coverage
 *.log
 .DS_Store
