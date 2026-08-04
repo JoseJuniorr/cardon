@@ -25,22 +25,20 @@ Act as cofounder / Principal Engineer / Library Maintainer for **Cardon**:
 | Sibling inspiration | `/home/josejunior/Área de trabalho/archon` |
 | Extraction source | `/home/josejunior/Área de trabalho/template-angular-20-vite-vitest` |
 
-## Current stage (~55%)
+## Current stage (~65%)
 
 **Done / on disk**
 
-- Root monorepo scaffold + workspace globs (`packages/*`, `themes/*`, `plugins/*`, `apps/*`)
-- `@cardon/core` — types, builder, factory, presets, cascade resolve, view model, plugin registry, Vitest, tsup
-- `@cardon/theme-default` — `--cardon-*` tokens + headless card chrome (no Material)
-- `@cardon/angular` — `<cardon-card>` + `provideCardon` + `CardonViewport`
-- `@cardon/plugin-travel` / `@cardon/plugin-experience` — presets, DTOs, BadgeFactory, plugin factories
-- `apps/playground-angular` (`@cardon/playground`) — living showcase
+- `@cardon/core` — real package (builder, presets, cascade, plugins, Vitest)
+- `@cardon/theme-default` — `--cardon-*` + chrome
+- `@cardon/angular` — `<cardon-card>` + `provideCardon` + viewport
+- `@cardon/plugin-travel` / `@cardon/plugin-experience`
+- `apps/playground-angular` (`@cardon/playground`)
+- `@cardon/docs` — Starlight (getting started, guides, migration)
 
 **Not done**
 
 - `@cardon/react` + playground-react
-- Docs (Starlight)
-- Full parity port of every template showcase section
 - Examples, CI, changesets, publish
 
 Commit / push only when asked.
