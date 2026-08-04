@@ -1,0 +1,27 @@
+{
+  "name": "cardon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cardon — framework-agnostic card layout engine. Configure any card with a builder; render headlessly in any UI.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build --filter=@cardon/core --filter=@cardon/angular --filter=@cardon/theme-default --filter=@cardon/playground",
+    "dev": "turbo run dev --filter=@cardon/playground",
+    "test": "turbo run test --filter=@cardon/core",
+    "typecheck": "turbo run typecheck --filter=@cardon/core --filter=@cardon/angular",
+    "clean": "turbo run clean && rimraf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.19",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.5.4",
+    "typescript": "~5.8.2",
+    "vitest": "^3.2.4"
+  }
+}
