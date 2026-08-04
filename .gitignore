@@ -3,6 +3,7 @@ dist
 .turbo
 .angular
 .astro
+*.tsbuildinfo
 coverage
 *.log
 .DS_Store
