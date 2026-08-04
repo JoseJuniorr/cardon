@@ -1,0 +1,42 @@
+{
+  "name": "@cardon/angular",
+  "version": "0.0.0",
+  "description": "Cardon Angular — headless card host, provideCardon, viewport bridge",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/public-api.js",
+  "types": "./dist/public-api.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "import": "./dist/public-api.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rimraf dist"
+  },
+  "peerDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@cardon/core": "workspace:^"
+  },
+  "dependencies": {
+    "@cardon/core": "workspace:^",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "typescript": "~5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,369 @@
+/**
+ * @cardon/theme-default — headless card chrome.
+ * Targets stable class hooks from resolveCardView + structural BEM slots.
+ */
+
+.cardon-card {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  font-family: var(--cardon-font-family);
+  color: var(--cardon-text);
+  background: var(--cardon-surface);
+  border-radius: var(--cardon-radius);
+  overflow: hidden;
+}
+
+.cardon-card *,
+.cardon-card *::before,
+.cardon-card *::after {
+  box-sizing: border-box;
+}
+
+.cardon-card--clickable {
+  cursor: pointer;
+}
+
+.cardon-card--disabled {
+  opacity: var(--cardon-disabled-opacity);
+  pointer-events: none;
+}
+
+.cardon-card--selected {
+  outline: var(--cardon-selected-outline);
+  outline-offset: 2px;
+}
+
+.cardon-card:focus-visible,
+.cardon-card--focused:focus-visible {
+  outline: none;
+  box-shadow: var(--cardon-focus-ring);
+  z-index: 1;
+}
+
+.cardon-card__root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+
+.cardon-card--layout-image-overlay .cardon-card__root {
+  flex-direction: column;
+  min-height: var(--cardon-overlay-min-height);
+}
+
+.cardon-card--layout-image-overlay .cardon-card__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.cardon-card--layout-image-overlay .cardon-card__body {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+}
+
+.cardon-card--layout-image-top .cardon-card__root {
+  flex-direction: column;
+}
+
+.cardon-card--layout-image-top .cardon-card__visual {
+  flex-shrink: 0;
+  order: 1;
+}
+
+.cardon-card--layout-image-top .cardon-card__body {
+  flex: 1;
+  order: 2;
+}
+
+.cardon-card--layout-image-bottom .cardon-card__root {
+  flex-direction: column;
+}
+
+.cardon-card--layout-image-bottom .cardon-card__visual {
+  flex-shrink: 0;
+  order: 2;
+}
+
+.cardon-card--layout-image-bottom .cardon-card__body {
+  flex: 1;
+  order: 1;
+}
+
+.cardon-card--layout-image-left .cardon-card__root {
+  flex-direction: row;
+}
+
+.cardon-card--layout-image-left .cardon-card__visual {
+  width: var(--cardon-horizontal-visual-width);
+  min-width: var(--cardon-horizontal-visual-min);
+  flex-shrink: 0;
+  order: 1;
+}
+
+.cardon-card--layout-image-left .cardon-card__body {
+  flex: 1;
+  width: calc(100% - var(--cardon-horizontal-visual-width));
+  order: 2;
+}
+
+.cardon-card--layout-image-right .cardon-card__root {
+  flex-direction: row;
+}
+
+.cardon-card--layout-image-right .cardon-card__visual {
+  width: var(--cardon-horizontal-visual-width);
+  min-width: var(--cardon-horizontal-visual-min);
+  flex-shrink: 0;
+  order: 2;
+}
+
+.cardon-card--layout-image-right .cardon-card__body {
+  flex: 1;
+  width: calc(100% - var(--cardon-horizontal-visual-width));
+  order: 1;
+}
+
+.cardon-card--layout-custom .cardon-card__root {
+  display: block;
+}
+
+.cardon-card__visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.cardon-card__image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--cardon-image-fallback);
+  min-height: 150px;
+}
+
+.cardon-card--layout-image-overlay .cardon-card__image {
+  height: 100%;
+}
+
+.cardon-card__image img,
+.cardon-card__image [cardon-image],
+.cardon-card__image [cardon-image] img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.cardon-card--fit-contain .cardon-card__image img {
+  object-fit: contain !important;
+}
+
+.cardon-card--fit-cover .cardon-card__image img {
+  object-fit: cover !important;
+}
+
+.cardon-card--fit-fill .cardon-card__image img {
+  object-fit: fill !important;
+}
+
+.cardon-card--fit-none .cardon-card__image img {
+  object-fit: none !important;
+}
+
+.cardon-card--fit-scale-down .cardon-card__image img {
+  object-fit: scale-down !important;
+}
+
+.cardon-card__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: inherit;
+}
+
+.cardon-card__overlay-slot {
+  position: absolute;
+  z-index: 10;
+}
+
+.cardon-card__overlay-slot--top-left {
+  top: var(--cardon-overlay-inset);
+  left: var(--cardon-overlay-inset);
+}
+
+.cardon-card__overlay-slot--top-right {
+  top: var(--cardon-overlay-inset);
+  right: var(--cardon-overlay-inset);
+}
+
+.cardon-card__overlay-slot--bottom-left {
+  bottom: var(--cardon-overlay-inset);
+  left: var(--cardon-overlay-inset);
+}
+
+.cardon-card__overlay-slot--bottom-right {
+  bottom: var(--cardon-overlay-inset);
+  right: var(--cardon-overlay-inset);
+}
+
+.cardon-card__overlay-slot--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cardon-card__overlay-slot:empty {
+  display: none;
+}
+
+.cardon-card__overlay-slot > *,
+.cardon-card__overlay-slot button,
+.cardon-card__overlay-slot a,
+.cardon-card__overlay-slot [role='button'],
+.cardon-card__overlay-slot [data-interactive],
+.cardon-card__overlay-slot [data-action] {
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cardon-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--cardon-body-padding);
+  position: relative;
+  z-index: 5;
+  transition: background-color 200ms ease-in-out;
+}
+
+.cardon-card__body button,
+.cardon-card__body a,
+.cardon-card__body input,
+.cardon-card__body select,
+.cardon-card__body textarea,
+.cardon-card__body [role='button'],
+.cardon-card__body [data-interactive],
+.cardon-card__body [data-action] {
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cardon-card__header,
+.cardon-card__content,
+.cardon-card__footer,
+.cardon-card__actions {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.cardon-card__header:empty,
+.cardon-card__content:empty,
+.cardon-card__footer:empty,
+.cardon-card__actions:empty {
+  display: none;
+}
+
+.cardon-card__header {
+  margin-bottom: var(--cardon-slot-gap);
+}
+
+.cardon-card__content {
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
+.cardon-card__footer {
+  margin-top: auto;
+  padding-top: var(--cardon-slot-gap);
+}
+
+.cardon-card__actions {
+  display: flex;
+  gap: var(--cardon-slot-gap);
+  align-items: center;
+  padding-top: var(--cardon-slot-gap);
+}
+
+.cardon-card--variant-raised {
+  box-shadow: var(--cardon-shadow);
+}
+
+.cardon-card--variant-raised.cardon-card--hoverable:hover,
+.cardon-card--variant-raised.cardon-card--hovered {
+  box-shadow: var(--cardon-shadow-hover);
+}
+
+.cardon-card--variant-outlined {
+  border: 1px solid var(--cardon-outline);
+}
+
+.cardon-card--variant-outlined.cardon-card--hoverable:hover,
+.cardon-card--variant-outlined.cardon-card--hovered {
+  border-color: var(--cardon-outline-hover);
+}
+
+.cardon-card--variant-filled {
+  background-color: var(--cardon-surface-filled);
+}
+
+.cardon-card--variant-filled.cardon-card--hoverable:hover,
+.cardon-card--variant-filled.cardon-card--hovered {
+  background-color: var(--cardon-surface-filled-hover);
+}
+
+.cardon-card--hoverable:hover .cardon-card__body,
+.cardon-card--hovered .cardon-card__body {
+  background-color: var(--cardon-surface-hover);
+}
+
+@media (max-width: 600px) {
+  .cardon-card--layout-image-left .cardon-card__root,
+  .cardon-card--layout-image-right .cardon-card__root {
+    flex-direction: column;
+  }
+
+  .cardon-card--layout-image-left .cardon-card__visual,
+  .cardon-card--layout-image-right .cardon-card__visual,
+  .cardon-card--layout-image-left .cardon-card__body,
+  .cardon-card--layout-image-right .cardon-card__body {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardon-card,
+  .cardon-card *,
+  .cardon-card *::before,
+  .cardon-card *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .cardon-card--selected {
+    outline-width: 3px;
+  }
+}
+
+@media print {
+  .cardon-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cardon-card__overlay-slot {
+    display: none;
+  }
+}

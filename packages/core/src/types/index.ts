@@ -41,7 +41,23 @@ export interface CardSize {
 }
 
 /** Serializable style bag (no DOM CSSStyleDeclaration). */
-export type CardStyleMap = Record<string, string | number | undefined>;
+export interface CardStyleMap {
+  width?: string | number;
+  height?: string | number;
+  minWidth?: string | number;
+  maxWidth?: string | number;
+  minHeight?: string | number;
+  maxHeight?: string | number;
+  aspectRatio?: string | number;
+  gap?: string | number;
+  transition?: string | number;
+  transform?: string | number;
+  background?: string | number;
+  opacity?: string | number;
+  padding?: string | number;
+  color?: string | number;
+  [key: string]: string | number | undefined;
+}
 
 export interface CardConfig {
   layout?: CardLayout;

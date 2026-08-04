@@ -25,30 +25,25 @@ Act as cofounder / Principal Engineer / Library Maintainer for **Cardon**:
 | Sibling inspiration | `/home/josejunior/Área de trabalho/archon` |
 | Extraction source | `/home/josejunior/Área de trabalho/template-angular-20-vite-vitest` |
 
-## Current stage (~15%)
+## Current stage (~55%)
 
 **Done / on disk**
 
-- Root monorepo scaffold: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `.gitignore`, `README.md`
-- `@cardon/core` stubs (not yet a real package entry):
-  - `packages/core/src/types/index.ts` — config types, `BREAKPOINT_VALUES`, `CARD_SIZE_PRESETS`, `DEFAULT_CARD_CONFIG`
-  - `packages/core/src/breakpoint/index.ts` — pure `BreakpointCalculator` (width-in)
-  - `packages/core/src/resolve/index.ts` — `resolveCardConfig` with **mobile-first cascade** (default) + `cascade: false` legacy
-  - `packages/core/src/style/index.ts` — `resolveCardView` → className + style bags
+- Root monorepo scaffold + workspace globs (`packages/*`, `themes/*`, `plugins/*`, `apps/*`)
+- `@cardon/core` — types, builder, factory, presets, cascade resolve, view model, plugin registry, Vitest, tsup
+- `@cardon/theme-default` — `--cardon-*` tokens + headless card chrome (no Material)
+- `@cardon/angular` — `<cardon-card>` + `provideCardon` + `CardonViewport`
+- `@cardon/plugin-travel` / `@cardon/plugin-experience` — presets, DTOs, BadgeFactory, plugin factories
+- `apps/playground-angular` (`@cardon/playground`) — living showcase
 
 **Not done**
 
-- `CardBuilder`, factory, named presets
-- Plugin API / registry
-- Package manifests (`packages/*/package.json`), `tsup`/`vitest`, barrel `src/index.ts`
-- `@cardon/angular`, `@cardon/react`
-- `@cardon/theme-default` (CSS vars `--cardon-*`)
-- DI / `provideCardon` / config tokens
-- Docs (Starlight), playgrounds, examples
-- Plugins travel / experience
-- CI, changesets, publish
+- `@cardon/react` + playground-react
+- Docs (Starlight)
+- Full parity port of every template showcase section
+- Examples, CI, changesets, publish
 
-Git history on `main`: empty init + scaffold commit with core stubs.
+Commit / push only when asked.
 
 ## Extraction source (template)
 

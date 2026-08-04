@@ -1,0 +1,26 @@
+{
+  "name": "@cardon/theme-default",
+  "version": "0.0.0",
+  "description": "Cardon default theme — CSS design tokens and card chrome (no Material)",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.css",
+    "./tokens": "./src/tokens.css",
+    "./card": "./src/card.css"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node -e \"process.exit(0)\"",
+    "clean": "node -e \"process.exit(0)\""
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

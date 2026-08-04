@@ -1,0 +1,130 @@
+<header class="pg-hero">
+  <p class="pg-eyebrow">Cardon</p>
+  <h1>Angular playground</h1>
+  <p class="pg-lead">
+    Headless <code>&lt;cardon-card&gt;</code> + theme tokens + travel/experience
+    plugins. Resize the viewport to see cascade breakpoints.
+  </p>
+  @if (lastClick) {
+    <p class="pg-toast">Clicked: {{ lastClick }}</p>
+  }
+</header>
+
+<main class="pg-main">
+  <section class="pg-section">
+    <h2>Experience preset</h2>
+    <p class="pg-hint">Overlay layout from <code>@cardon/plugin-experience</code></p>
+    <div class="pg-grid pg-grid--compact">
+      @for (loc of locations; track loc.id) {
+        <cardon-card
+          [config]="experiencePreset"
+          (cardClick)="onCardClick(loc.locationTitle)"
+        >
+          <img cardon-image [src]="loc.locationImage" [alt]="loc.locationTitle" />
+          @if (loc.badges?.length) {
+            <div cardon-overlay-top-left class="pg-badge">
+              {{ loc.badges![0].icon }} {{ loc.badges![0].label }}
+            </div>
+          }
+          <div cardon-content class="pg-overlay-copy">
+            <strong>{{ loc.locationTitle }}</strong>
+            <span>{{ loc.numberOfExperiences }} experiences · {{ loc.cityName }}</span>
+          </div>
+        </cardon-card>
+      }
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <h2>Travel preset</h2>
+    <p class="pg-hint">Image-top layout from <code>@cardon/plugin-travel</code></p>
+    <div class="pg-grid">
+      @for (pkg of packages; track pkg.id) {
+        <cardon-card
+          [config]="travelPreset"
+          (cardClick)="onCardClick(pkg.packageName)"
+        >
+          <img cardon-image [src]="pkg.packageImage" [alt]="pkg.packageName" />
+          <div cardon-overlay-top-right class="pg-fav">
+            {{ favoriteLabel(pkg) }}
+          </div>
+          <div cardon-overlay-bottom-left class="pg-chip">
+            {{ pkg.packageDuration }}
+          </div>
+          <div cardon-header>
+            <strong>{{ pkg.packageName }}</strong>
+          </div>
+          <div cardon-content>
+            <p>{{ pkg.packageLocation }} · ★ {{ pkg.packageRating }}</p>
+            <p class="pg-muted">{{ pkg.packageDescription }}</p>
+          </div>
+          <div cardon-footer>
+            <strong>{{ pkg.packagePrice }}</strong>
+          </div>
+        </cardon-card>
+      }
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <h2>Horizontal + cascade</h2>
+    <p class="pg-hint">
+      Stacks on xs via preset breakpoints (mobile-first cascade).
+    </p>
+    <cardon-card
+      [config]="responsiveConfig"
+      (cardClick)="onCardClick('horizontal')"
+    >
+      <img
+        cardon-image
+        src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=500&fit=crop"
+        alt="Travel"
+      />
+      <div cardon-header><strong>Responsive horizontal card</strong></div>
+      <div cardon-content>
+        <p class="pg-muted">
+          Base layout is image-left; xs patch switches to image-top.
+        </p>
+      </div>
+      <div cardon-actions>
+        <button type="button">Details</button>
+      </div>
+    </cardon-card>
+  </section>
+
+  <section class="pg-section">
+    <h2>Custom builder</h2>
+    <div class="pg-grid">
+      <cardon-card
+        [config]="asConfig(customOverlay)"
+        (cardClick)="onCardClick('custom overlay')"
+      >
+        <img
+          cardon-image
+          src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=500&fit=crop"
+          alt="Nature"
+        />
+        <div cardon-content class="pg-overlay-copy">
+          <strong>Custom overlay</strong>
+          <span>Built with CardBuilder</span>
+        </div>
+      </cardon-card>
+
+      <cardon-card
+        [config]="asConfig(interactiveConfig)"
+        (cardClick)="onCardClick('interactive')"
+        (cardHover)="lastClick = $event ? 'hover on' : 'hover off'"
+      >
+        <img
+          cardon-image
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop"
+          alt="Mountains"
+        />
+        <div cardon-content>
+          <strong>Interactive outlined</strong>
+          <p class="pg-muted">Hover + click events</p>
+        </div>
+      </cardon-card>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": [],
+    "paths": {
+      "@cardon/angular": ["../../packages/angular/src/public-api.ts"],
+      "@cardon/angular/*": ["../../packages/angular/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "../../packages/angular/src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

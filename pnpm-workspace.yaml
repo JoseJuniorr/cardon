@@ -1,4 +1,5 @@
 packages:
   - "packages/*"
   - "packages/themes/*"
+  - "packages/plugins/*"
   - "apps/*"

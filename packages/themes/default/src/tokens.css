@@ -1,0 +1,51 @@
+/**
+ * @cardon/theme-default — design tokens.
+ * Override any --cardon-* variable to retheme without forking chrome.
+ */
+
+:root,
+.cardon-theme-default {
+  --cardon-font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cardon-radius: 12px;
+  --cardon-gap: 8px;
+  --cardon-overlay-inset: 16px;
+  --cardon-body-padding: 16px;
+  --cardon-slot-gap: 8px;
+
+  --cardon-surface: #ffffff;
+  --cardon-surface-hover: rgba(0, 0, 0, 0.02);
+  --cardon-surface-filled: rgba(0, 0, 0, 0.04);
+  --cardon-surface-filled-hover: rgba(0, 0, 0, 0.08);
+  --cardon-image-fallback: #e5e7eb;
+  --cardon-text: #0f172a;
+  --cardon-text-muted: #64748b;
+
+  --cardon-outline: rgba(0, 0, 0, 0.12);
+  --cardon-outline-hover: rgba(0, 0, 0, 0.24);
+  --cardon-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.1);
+  --cardon-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.15);
+
+  --cardon-focus-color: #0f766e;
+  --cardon-focus-ring: 0 0 0 2px var(--cardon-surface), 0 0 0 4px var(--cardon-focus-color);
+  --cardon-selected-outline: 2px solid var(--cardon-focus-color);
+
+  --cardon-disabled-opacity: 0.6;
+  --cardon-horizontal-visual-width: 40%;
+  --cardon-horizontal-visual-min: 200px;
+  --cardon-overlay-min-height: 300px;
+}
+
+.cardon-theme-default[data-cardon-theme='dark'],
+[data-cardon-theme='dark'] {
+  --cardon-surface: #121a2b;
+  --cardon-surface-hover: rgba(255, 255, 255, 0.04);
+  --cardon-surface-filled: rgba(255, 255, 255, 0.04);
+  --cardon-surface-filled-hover: rgba(255, 255, 255, 0.08);
+  --cardon-image-fallback: #1e293b;
+  --cardon-text: #e8eef9;
+  --cardon-text-muted: #8fa0bf;
+  --cardon-outline: rgba(255, 255, 255, 0.16);
+  --cardon-outline-hover: rgba(255, 255, 255, 0.28);
+  --cardon-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --cardon-shadow-hover: 0 4px 10px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.45);
+}

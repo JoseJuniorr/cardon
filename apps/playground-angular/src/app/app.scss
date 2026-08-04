@@ -1,0 +1,132 @@
+:host {
+  display: block;
+}
+
+.pg-hero {
+  padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pg-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cardon-focus-color, #0f766e);
+  font-weight: 700;
+}
+
+.pg-hero h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+.pg-lead {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--cardon-text-muted, #64748b);
+  line-height: 1.55;
+}
+
+.pg-toast {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cardon-focus-color) 14%, white);
+  color: var(--cardon-focus-color);
+  font-size: 0.875rem;
+}
+
+.pg-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem) 4rem;
+  display: grid;
+  gap: 2.75rem;
+}
+
+.pg-section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.pg-hint {
+  margin: 0.35rem 0 1.1rem;
+  color: var(--cardon-text-muted, #64748b);
+  font-size: 0.925rem;
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pg-grid--compact {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.pg-overlay-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+.pg-overlay-copy span,
+.pg-muted {
+  color: inherit;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+.pg-muted {
+  color: var(--cardon-text-muted, #64748b);
+}
+
+.pg-badge,
+.pg-chip,
+.pg-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pg-fav {
+  width: 2rem;
+  height: 2rem;
+  justify-content: center;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.cardon-card__actions button {
+  appearance: none;
+  border: 1px solid var(--cardon-outline);
+  background: var(--cardon-surface);
+  color: var(--cardon-text);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cardon-card__actions button:hover {
+  border-color: var(--cardon-outline-hover);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
