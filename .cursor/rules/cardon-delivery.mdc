@@ -1,0 +1,26 @@
+---
+description: Cardon delivery priorities and package boundaries
+alwaysApply: true
+---
+
+# Delivery order
+
+1. `@cardon/core` — builder, factory, presets, plugin registry, tests, real package entry
+2. `@cardon/theme-default` — CSS tokens + layout chrome
+3. `@cardon/angular` — headless `<cardon-card>` + `provideCardon` + viewport bridge
+4. `apps/playground-angular` — port card-layout-playground
+5. Plugins `travel` / `experience` + showcase
+6. Docs (Starlight) — complete guides + API + theming + migration
+7. `@cardon/react` + playground
+8. Examples + CI + publish
+
+# Package boundaries
+
+| Package | Owns | Must not own |
+| --- | --- | --- |
+| core | types, builder, resolve, plugins API | DOM, framework, Material |
+| theme-default | CSS vars / default paint | JS domain logic |
+| angular/react | host, DI/context, width bridge | business rules |
+| plugin-* | presets, DTOs, recipes | closed UI components |
+
+Do not skip ahead of step 1 unless the user explicitly redirects.

@@ -1,0 +1,16 @@
+---
+description: Cardon architecture — core-first card layout engine
+alwaysApply: true
+---
+
+# Cardon architecture
+
+- **Core First / Headless / Plugin First / Adapter Driven** — domain in `@cardon/core`; frameworks only adapt.
+- **No Material / no DOM in core** — host is a plain root + slots; chrome lives in `@cardon/theme-default`.
+- **Theming** — expose `--cardon-*` CSS vars and stable `cardon-card--*` classes so consumers map their design system.
+- **Breakpoints** — pure `BreakpointCalculator.fromWidth(width)`; adapters supply width (never `window` in core).
+- **Cascade** — `resolveCardConfig` defaults to mobile-first `xs→active`; `cascade: false` = template exact-match.
+- **Config merge** — DI defaults → builder/preset → local input → responsive patches.
+- **Extraction source** — `template-angular-20-vite-vitest` `card-wrapper/` (not legacy `card-component/`).
+- **Sibling pattern** — mirror Archon monorepo conventions when adding packages.
+- Read `AGENTS.md` for stage, package map, and delivery order before implementing.
