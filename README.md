@@ -36,3 +36,7 @@ pnpm --filter @cardon/docs dev                        # http://127.0.0.1:4321
 ```
 
 Playgrounds include **Live studio** (controls + generated implementation code), **Showcase**, and **Recipes**.
+
+## Publishing
+
+See [`PUBLISH.md`](./PUBLISH.md) for Changesets, dry-run, and the first npm release checklist.

@@ -11,15 +11,20 @@
   },
   "scripts": {
     "build": "turbo run build --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react --filter=@cardon/theme-default --filter=@cardon/playground --filter=@cardon/playground-react --filter=@cardon/example-react-standalone --filter=@cardon/docs",
+    "build:publish": "turbo run build --filter=@cardon/core --filter=@cardon/theme-default --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react",
     "dev": "turbo run dev --filter=@cardon/playground",
     "dev:react": "turbo run dev --filter=@cardon/playground-react",
     "dev:example": "turbo run dev --filter=@cardon/example-react-standalone",
     "docs": "turbo run dev --filter=@cardon/docs",
     "test": "turbo run test --filter=@cardon/core --filter=@cardon/react",
     "typecheck": "turbo run typecheck --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "publish:dry": "pnpm build:publish && pnpm --filter @cardon/core --filter @cardon/theme-default --filter @cardon/plugin-travel --filter @cardon/plugin-experience --filter @cardon/react --filter @cardon/angular publish --dry-run --no-git-checks --access public",
     "clean": "turbo run clean && rimraf node_modules"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.29.7",
     "@types/node": "^20.17.19",
     "prettier": "^3.6.2",
     "rimraf": "^6.0.1",

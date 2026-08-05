@@ -1,6 +1,6 @@
 {
   "name": "@cardon/theme-default",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cardon default theme — CSS design tokens and card chrome (no Material)",
   "license": "MIT",
   "type": "module",
@@ -11,7 +11,8 @@
   },
   "files": [
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css"
@@ -19,6 +20,22 @@
   "scripts": {
     "build": "node -e \"process.exit(0)\"",
     "clean": "node -e \"process.exit(0)\""
+  },
+  "keywords": [
+    "cardon",
+    "theme",
+    "css",
+    "tokens",
+    "design-system"
+  ],
+  "homepage": "https://github.com/JoseJuniorr/cardon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoseJuniorr/cardon.git",
+    "directory": "packages/themes/default"
+  },
+  "bugs": {
+    "url": "https://github.com/JoseJuniorr/cardon/issues"
   },
   "publishConfig": {
     "access": "public"

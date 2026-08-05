@@ -1,6 +1,6 @@
 {
   "name": "@cardon/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cardon React — headless card host and provider over @cardon/core",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,11 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup",
@@ -41,6 +45,24 @@
     "tsup": "^8.5.0",
     "typescript": "~5.8.2",
     "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "cardon",
+    "react",
+    "headless",
+    "card"
+  ],
+  "homepage": "https://github.com/JoseJuniorr/cardon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoseJuniorr/cardon.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/JoseJuniorr/cardon/issues"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "publishConfig": {
     "access": "public"

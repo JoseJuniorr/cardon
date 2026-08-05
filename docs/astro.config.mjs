@@ -36,6 +36,7 @@ export default defineConfig({
             { label: 'Plugins', slug: 'guides/plugins' },
             { label: 'Cascade & breakpoints', slug: 'guides/cascade' },
             { label: 'Migration from template', slug: 'guides/migration' },
+            { label: 'Publishing to npm', slug: 'guides/publishing' },
           ],
         },
       ],

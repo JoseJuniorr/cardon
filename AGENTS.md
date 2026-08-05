@@ -25,19 +25,17 @@ Act as cofounder / Principal Engineer / Library Maintainer for **Cardon**:
 | Sibling inspiration | `/home/josejunior/Área de trabalho/archon` |
 | Extraction source | `/home/josejunior/Área de trabalho/template-angular-20-vite-vitest` |
 
-## Current stage (~90%)
+## Current stage (~95%)
 
 **Done / on disk**
 
-- Core, theme, angular, react, plugins, docs
-- Interactive Angular + React playgrounds (studio / showcase / recipes)
-- Examples: `examples/react-standalone` (runnable), `examples/angular-standalone` (snippets)
-- GitHub Actions CI (`test` + `typecheck` + `build`)
+- Core, theme, angular, react, plugins, docs, interactive playgrounds, examples, CI
+- npm publish prep: MIT LICENSE, Changesets, `PUBLISH.md`, package metadata, `publish:dry`
 
 **Not done**
 
-- Changesets / npm publish polish
-- Deploy pipeline for docs/playgrounds (optional)
+- First real npm publish (`pnpm version-packages` → `changeset publish`) — requires `@cardon` npm scope ownership
+- Optional: Netlify deploy for docs/playgrounds; update `homepage` after docs URL is stable
 
 Commit / push only when asked.
 

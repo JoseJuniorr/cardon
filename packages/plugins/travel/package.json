@@ -1,6 +1,6 @@
 {
   "name": "@cardon/plugin-travel",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Cardon travel plugin — travel package preset, DTO, and recipes (no UI)",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,11 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
@@ -27,6 +31,24 @@
   "devDependencies": {
     "tsup": "^8.5.0",
     "typescript": "~5.8.2"
+  },
+  "keywords": [
+    "cardon",
+    "plugin",
+    "travel",
+    "preset"
+  ],
+  "homepage": "https://github.com/JoseJuniorr/cardon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoseJuniorr/cardon.git",
+    "directory": "packages/plugins/travel"
+  },
+  "bugs": {
+    "url": "https://github.com/JoseJuniorr/cardon/issues"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "publishConfig": {
     "access": "public"
