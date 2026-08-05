@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  font-family: var(--cardon-font-family);
+  color: var(--cardon-text);
+  background: #f4f7fb;
+}
+
+.example {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.example h1 {
+  margin: 0 0 0.35rem;
+}
+
+.example p {
+  color: var(--cardon-text-muted);
+  margin: 0 0 1.5rem;
+}
+
+.cardon-card__actions button {
+  appearance: none;
+  border: 1px solid var(--cardon-outline);
+  background: var(--cardon-surface);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

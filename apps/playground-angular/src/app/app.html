@@ -2,129 +2,275 @@
   <p class="pg-eyebrow">Cardon</p>
   <h1>Angular playground</h1>
   <p class="pg-lead">
-    Headless <code>&lt;cardon-card&gt;</code> + theme tokens + travel/experience
-    plugins. Resize the viewport to see cascade breakpoints.
+    Interactive studio with live CardBuilder controls, generated implementation
+    code, showcase presets, and copy-paste recipes.
   </p>
-  @if (lastClick) {
-    <p class="pg-toast">Clicked: {{ lastClick }}</p>
+  <nav class="pg-nav" aria-label="Playground sections">
+    @for (item of tabs; track item.id) {
+      <button
+        type="button"
+        [class.is-active]="tab() === item.id"
+        (click)="setTab(item.id)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </nav>
+  @if (lastClick()) {
+    <p class="pg-toast">Event: {{ lastClick() }}</p>
   }
 </header>
 
 <main class="pg-main">
-  <section class="pg-section">
-    <h2>Experience preset</h2>
-    <p class="pg-hint">Overlay layout from <code>@cardon/plugin-experience</code></p>
-    <div class="pg-grid pg-grid--compact">
-      @for (loc of locations; track loc.id) {
+  @if (tab() === 'studio') {
+    <section class="pg-studio">
+      <div class="pg-studio__controls">
+        <h2>Controls</h2>
+
+        <label>
+          Layout
+          <select [ngModel]="layout()" (ngModelChange)="layout.set($event)">
+            @for (l of layouts; track l) {
+              <option [value]="l">{{ l }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Variant
+          <select [ngModel]="variant()" (ngModelChange)="variant.set($event)">
+            @for (v of variants; track v) {
+              <option [value]="v">{{ v }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Max width
+          <input [ngModel]="maxWidth()" (ngModelChange)="maxWidth.set($event)" />
+        </label>
+
+        <label>
+          Image height
+          <input
+            [ngModel]="imageHeight()"
+            (ngModelChange)="imageHeight.set($event)"
+          />
+        </label>
+
+        <label>
+          Content padding
+          <input
+            [ngModel]="contentPadding()"
+            (ngModelChange)="contentPadding.set($event)"
+          />
+        </label>
+
+        <label>
+          Hover scale
+          <input
+            type="number"
+            step="0.01"
+            min="1"
+            max="1.2"
+            [ngModel]="hoverScale()"
+            (ngModelChange)="hoverScale.set(+$event)"
+          />
+        </label>
+
+        <label>
+          Overlay opacity ({{ overlayOpacity() }})
+          <input
+            type="range"
+            min="0"
+            max="0.8"
+            step="0.05"
+            [ngModel]="overlayOpacity()"
+            (ngModelChange)="overlayOpacity.set(+$event)"
+          />
+        </label>
+
+        <label>
+          Simulated width ({{ simulatedWidth() }}px)
+          <input
+            type="range"
+            min="320"
+            max="1440"
+            step="20"
+            [ngModel]="simulatedWidth()"
+            (ngModelChange)="simulatedWidth.set(+$event)"
+          />
+        </label>
+
+        <fieldset class="pg-checks">
+          <label>
+            <input
+              type="checkbox"
+              [ngModel]="clickable()"
+              (ngModelChange)="clickable.set($event)"
+            />
+            Clickable
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              [ngModel]="hoverable()"
+              (ngModelChange)="hoverable.set($event)"
+            />
+            Hoverable
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              [ngModel]="disabled()"
+              (ngModelChange)="disabled.set($event)"
+            />
+            Disabled
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="pg-studio__preview">
+        <h2>Preview</h2>
         <cardon-card
-          [config]="experiencePreset"
-          (cardClick)="onCardClick(loc.locationTitle)"
+          [config]="studioConfig()"
+          [width]="simulatedWidth()"
+          (cardClick)="onCardClick('click')"
+          (cardHover)="onCardClick($event ? 'hover on' : 'hover off')"
         >
-          <img cardon-image [src]="loc.locationImage" [alt]="loc.locationTitle" />
-          @if (loc.badges?.length) {
-            <div cardon-overlay-top-left class="pg-badge">
-              {{ loc.badges![0].icon }} {{ loc.badges![0].label }}
-            </div>
+          <img
+            cardon-image
+            src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=500&fit=crop"
+            alt="Preview"
+          />
+          @if (overlayOpacity() > 0) {
+            <div cardon-overlay-top-left class="pg-badge">Live</div>
           }
-          <div cardon-content class="pg-overlay-copy">
-            <strong>{{ loc.locationTitle }}</strong>
-            <span>{{ loc.numberOfExperiences }} experiences · {{ loc.cityName }}</span>
-          </div>
-        </cardon-card>
-      }
-    </div>
-  </section>
-
-  <section class="pg-section">
-    <h2>Travel preset</h2>
-    <p class="pg-hint">Image-top layout from <code>@cardon/plugin-travel</code></p>
-    <div class="pg-grid">
-      @for (pkg of packages; track pkg.id) {
-        <cardon-card
-          [config]="travelPreset"
-          (cardClick)="onCardClick(pkg.packageName)"
-        >
-          <img cardon-image [src]="pkg.packageImage" [alt]="pkg.packageName" />
-          <div cardon-overlay-top-right class="pg-fav">
-            {{ favoriteLabel(pkg) }}
-          </div>
-          <div cardon-overlay-bottom-left class="pg-chip">
-            {{ pkg.packageDuration }}
-          </div>
-          <div cardon-header>
-            <strong>{{ pkg.packageName }}</strong>
-          </div>
+          <div cardon-header><strong>Live studio card</strong></div>
           <div cardon-content>
-            <p>{{ pkg.packageLocation }} · ★ {{ pkg.packageRating }}</p>
-            <p class="pg-muted">{{ pkg.packageDescription }}</p>
+            <p class="pg-muted">
+              Controls rebuild config via CardBuilder and resolve at
+              {{ simulatedWidth() }}px.
+            </p>
           </div>
-          <div cardon-footer>
-            <strong>{{ pkg.packagePrice }}</strong>
+          <div cardon-actions>
+            <button type="button">Action</button>
           </div>
         </cardon-card>
+      </div>
+
+      <div class="pg-studio__code">
+        <div class="pg-code-head">
+          <h2>Implementation</h2>
+          <button type="button" (click)="copy(studioCode())">Copy</button>
+        </div>
+        <pre><code>{{ studioCode() }}</code></pre>
+      </div>
+    </section>
+  }
+
+  @if (tab() === 'showcase') {
+    <div class="pg-stack">
+      <section class="pg-section">
+        <h2>Experience preset</h2>
+        <div class="pg-grid pg-grid--compact">
+          @for (loc of locations; track loc.id) {
+            <cardon-card
+              [config]="experiencePreset"
+              (cardClick)="onCardClick(loc.locationTitle)"
+            >
+              <img
+                cardon-image
+                [src]="loc.locationImage"
+                [alt]="loc.locationTitle"
+              />
+              @if (loc.badges?.length) {
+                <div cardon-overlay-top-left class="pg-badge">
+                  {{ loc.badges![0].icon }} {{ loc.badges![0].label }}
+                </div>
+              }
+              <div cardon-content class="pg-overlay-copy">
+                <strong>{{ loc.locationTitle }}</strong>
+                <span
+                  >{{ loc.numberOfExperiences }} experiences ·
+                  {{ loc.cityName }}</span
+                >
+              </div>
+            </cardon-card>
+          }
+        </div>
+      </section>
+
+      <section class="pg-section">
+        <h2>Travel preset</h2>
+        <div class="pg-grid">
+          @for (pkg of packages; track pkg.id) {
+            <cardon-card
+              [config]="travelPreset"
+              (cardClick)="onCardClick(pkg.packageName)"
+            >
+              <img
+                cardon-image
+                [src]="pkg.packageImage"
+                [alt]="pkg.packageName"
+              />
+              <div cardon-overlay-top-right class="pg-fav">
+                {{ favoriteLabel(pkg) }}
+              </div>
+              <div cardon-overlay-bottom-left class="pg-chip">
+                {{ pkg.packageDuration }}
+              </div>
+              <div cardon-header>
+                <strong>{{ pkg.packageName }}</strong>
+              </div>
+              <div cardon-content>
+                <p>{{ pkg.packageLocation }} · ★ {{ pkg.packageRating }}</p>
+                <p class="pg-muted">{{ pkg.packageDescription }}</p>
+              </div>
+              <div cardon-footer>
+                <strong>{{ pkg.packagePrice }}</strong>
+              </div>
+            </cardon-card>
+          }
+        </div>
+      </section>
+
+      <section class="pg-section">
+        <h2>Horizontal + cascade</h2>
+        <cardon-card
+          [config]="responsiveConfig"
+          (cardClick)="onCardClick('horizontal')"
+        >
+          <img
+            cardon-image
+            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=500&fit=crop"
+            alt="Travel"
+          />
+          <div cardon-header><strong>Responsive horizontal card</strong></div>
+          <div cardon-content>
+            <p class="pg-muted">
+              Base layout is image-left; xs patch switches to image-top.
+            </p>
+          </div>
+          <div cardon-actions>
+            <button type="button">Details</button>
+          </div>
+        </cardon-card>
+      </section>
+    </div>
+  }
+
+  @if (tab() === 'recipes') {
+    <div class="pg-stack">
+      @for (recipe of recipes; track recipe.title) {
+        <section class="pg-section">
+          <div class="pg-code-head">
+            <h2>{{ recipe.title }}</h2>
+            <button type="button" (click)="copy(recipe.code)">Copy</button>
+          </div>
+          <pre><code>{{ recipe.code }}</code></pre>
+        </section>
       }
     </div>
-  </section>
-
-  <section class="pg-section">
-    <h2>Horizontal + cascade</h2>
-    <p class="pg-hint">
-      Stacks on xs via preset breakpoints (mobile-first cascade).
-    </p>
-    <cardon-card
-      [config]="responsiveConfig"
-      (cardClick)="onCardClick('horizontal')"
-    >
-      <img
-        cardon-image
-        src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=500&fit=crop"
-        alt="Travel"
-      />
-      <div cardon-header><strong>Responsive horizontal card</strong></div>
-      <div cardon-content>
-        <p class="pg-muted">
-          Base layout is image-left; xs patch switches to image-top.
-        </p>
-      </div>
-      <div cardon-actions>
-        <button type="button">Details</button>
-      </div>
-    </cardon-card>
-  </section>
-
-  <section class="pg-section">
-    <h2>Custom builder</h2>
-    <div class="pg-grid">
-      <cardon-card
-        [config]="asConfig(customOverlay)"
-        (cardClick)="onCardClick('custom overlay')"
-      >
-        <img
-          cardon-image
-          src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=500&fit=crop"
-          alt="Nature"
-        />
-        <div cardon-content class="pg-overlay-copy">
-          <strong>Custom overlay</strong>
-          <span>Built with CardBuilder</span>
-        </div>
-      </cardon-card>
-
-      <cardon-card
-        [config]="asConfig(interactiveConfig)"
-        (cardClick)="onCardClick('interactive')"
-        (cardHover)="lastClick = $event ? 'hover on' : 'hover off'"
-      >
-        <img
-          cardon-image
-          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop"
-          alt="Mountains"
-        />
-        <div cardon-content>
-          <strong>Interactive outlined</strong>
-          <p class="pg-muted">Hover + click events</p>
-        </div>
-      </cardon-card>
-    </div>
-  </section>
+  }
 </main>

@@ -1,0 +1,14 @@
+<h1>Cardon Angular example</h1>
+
+<cardon-card [config]="config" (cardClick)="onClick()">
+  <img
+    cardon-image
+    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop"
+    alt="Mountains"
+  />
+  <div cardon-header><strong>Standalone card</strong></div>
+  <div cardon-content>Copy this pattern into your app.</div>
+  <div cardon-actions>
+    <button type="button">Open</button>
+  </div>
+</cardon-card>

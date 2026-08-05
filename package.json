@@ -10,9 +10,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "turbo run build --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react --filter=@cardon/theme-default --filter=@cardon/playground --filter=@cardon/playground-react --filter=@cardon/docs",
+    "build": "turbo run build --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react --filter=@cardon/theme-default --filter=@cardon/playground --filter=@cardon/playground-react --filter=@cardon/example-react-standalone --filter=@cardon/docs",
     "dev": "turbo run dev --filter=@cardon/playground",
     "dev:react": "turbo run dev --filter=@cardon/playground-react",
+    "dev:example": "turbo run dev --filter=@cardon/example-react-standalone",
     "docs": "turbo run dev --filter=@cardon/docs",
     "test": "turbo run test --filter=@cardon/core --filter=@cardon/react",
     "typecheck": "turbo run typecheck --filter=@cardon/core --filter=@cardon/plugin-travel --filter=@cardon/plugin-experience --filter=@cardon/angular --filter=@cardon/react",

@@ -20,15 +20,19 @@ Framework-agnostic **card layout engine**. Configure any card with a fluent buil
 | `@cardon/plugin-travel` | Travel preset + DTO |
 | `@cardon/plugin-experience` | Experience preset + BadgeFactory |
 | `@cardon/docs` | Starlight documentation |
-| `@cardon/playground` | Angular showcase |
-| `@cardon/playground-react` | React showcase |
+| `@cardon/playground` | Angular interactive studio |
+| `@cardon/playground-react` | React interactive studio |
+| `@cardon/example-react-standalone` | Minimal React example app |
 
 ## Quick start
 
 ```bash
 pnpm install
 pnpm --filter @cardon/core build
-pnpm --filter @cardon/playground start          # http://127.0.0.1:4200
-pnpm --filter @cardon/playground-react start    # http://127.0.0.1:5173
-pnpm --filter @cardon/docs dev                  # http://127.0.0.1:4321
+pnpm --filter @cardon/playground start                # http://127.0.0.1:4200
+pnpm --filter @cardon/playground-react start          # http://127.0.0.1:5173
+pnpm --filter @cardon/example-react-standalone start  # http://127.0.0.1:5174
+pnpm --filter @cardon/docs dev                        # http://127.0.0.1:4321
 ```
+
+Playgrounds include **Live studio** (controls + generated implementation code), **Showcase**, and **Recipes**.

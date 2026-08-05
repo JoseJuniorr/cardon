@@ -14,10 +14,10 @@ pnpm add @cardon/core @cardon/angular @cardon/theme-default
 ## Start here
 
 1. [Getting started](/getting-started/) — install and first card  
-2. [Philosophy](/philosophy/) — Core First / Headless / Plugin First  
-3. [Angular guide](/guides/angular/) — `<cardon-card>` + `provideCardon`  
-4. [Theming](/guides/theming/) — `--cardon-*` tokens  
-5. [Cascade](/guides/cascade/) — responsive merge semantics  
+2. [Playgrounds](/guides/playgrounds/) — interactive studio + generated code  
+3. [Examples](/guides/examples/) — minimal Angular / React kits  
+4. [Angular](/guides/angular/) / [React](/guides/react/) — adapter guides  
+5. [Theming](/guides/theming/) — `--cardon-*` tokens  
 
 ## Packages
 
@@ -25,13 +25,16 @@ pnpm add @cardon/core @cardon/angular @cardon/theme-default
 | --- | --- |
 | `@cardon/core` | Types, builder, resolve, plugins API |
 | `@cardon/angular` | Headless host + viewport bridge |
+| `@cardon/react` | Headless React host + provider |
 | `@cardon/theme-default` | Default paint (override freely) |
 | `@cardon/plugin-travel` | Travel preset + DTO |
 | `@cardon/plugin-experience` | Experience preset + BadgeFactory |
 
-## Local playgrounds
+## Local surfaces
 
 ```bash
-pnpm --filter @cardon/playground start   # Angular :4200
-pnpm --filter @cardon/docs dev           # Docs :4321
+pnpm --filter @cardon/playground start                # Angular studio :4200
+pnpm --filter @cardon/playground-react start          # React studio :5173
+pnpm --filter @cardon/example-react-standalone start  # Minimal example :5174
+pnpm --filter @cardon/docs dev                        # Docs :4321
 ```

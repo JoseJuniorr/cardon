@@ -3,4 +3,5 @@ packages:
   - "packages/themes/*"
   - "packages/plugins/*"
   - "apps/*"
+  - "examples/*"
   - "docs"

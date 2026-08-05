@@ -64,9 +64,13 @@ const config = CardBuilderFactory.travelPackage()
 ```bash
 pnpm install
 pnpm --filter @cardon/core build
-pnpm --filter @cardon/playground start   # http://127.0.0.1:4200
-pnpm --filter @cardon/docs dev           # http://127.0.0.1:4321
+pnpm --filter @cardon/playground start                # interactive Angular studio
+pnpm --filter @cardon/playground-react start          # interactive React studio
+pnpm --filter @cardon/example-react-standalone start  # minimal example
+pnpm --filter @cardon/docs dev
 ```
+
+See [Playgrounds](/guides/playgrounds/) and [Examples](/guides/examples/).
 
 ## Next
 

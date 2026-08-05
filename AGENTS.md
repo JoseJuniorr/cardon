@@ -25,19 +25,19 @@ Act as cofounder / Principal Engineer / Library Maintainer for **Cardon**:
 | Sibling inspiration | `/home/josejunior/Área de trabalho/archon` |
 | Extraction source | `/home/josejunior/Área de trabalho/template-angular-20-vite-vitest` |
 
-## Current stage (~80%)
+## Current stage (~90%)
 
 **Done / on disk**
 
-- `@cardon/core`, `@cardon/theme-default`, `@cardon/angular`
-- `@cardon/plugin-travel` / `@cardon/plugin-experience`
-- `@cardon/docs` — Starlight guides (including React)
-- `@cardon/react` + `apps/playground-react`
-- Angular + React playgrounds
+- Core, theme, angular, react, plugins, docs
+- Interactive Angular + React playgrounds (studio / showcase / recipes)
+- Examples: `examples/react-standalone` (runnable), `examples/angular-standalone` (snippets)
+- GitHub Actions CI (`test` + `typecheck` + `build`)
 
 **Not done**
 
-- Examples, CI, changesets, publish polish
+- Changesets / npm publish polish
+- Deploy pipeline for docs/playgrounds (optional)
 
 Commit / push only when asked.
 

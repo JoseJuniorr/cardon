@@ -1,0 +1,9 @@
+{
+  "name": "@cardon/example-angular-standalone",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Copy-paste Angular standalone snippets for Cardon (see README)",
+  "scripts": {
+    "build": "node -e \"process.exit(0)\""
+  }
+}

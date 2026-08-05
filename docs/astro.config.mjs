@@ -28,6 +28,8 @@ export default defineConfig({
           label: 'Guides',
           items: [
             { label: 'Core API', slug: 'guides/core' },
+            { label: 'Playgrounds', slug: 'guides/playgrounds' },
+            { label: 'Examples', slug: 'guides/examples' },
             { label: 'Angular', slug: 'guides/angular' },
             { label: 'React', slug: 'guides/react' },
             { label: 'Theming', slug: 'guides/theming' },
